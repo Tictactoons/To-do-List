@@ -1,0 +1,183 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: montserrat, sans-serif;
+}
+
+.container {
+    width: 100%;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #71b7e6, #9b59b6);
+    padding: 10px;
+}
+
+.todo-app {
+    width: 100%;
+    background: #fff;
+    max-width: 540px;
+    margin: 80px auto 20px;
+    padding: 40px 30px 70px;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.todo-app h2 {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    color: #9b59b6;
+}
+
+.todo-app h2 img {
+    width: 30px;
+    margin-left: 10px;
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #edeef3;
+    border-radius: 30px;
+    padding-left: 20px;
+    margin-bottom: 25px;
+}
+
+input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 10px;
+}
+
+button {
+    padding: 16px 50px;
+    border: none;
+    outline: none;
+    background: #9b59b6;
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 40px;
+    transition: all 0.3s ease;
+}
+
+ul li {
+    list-style: none;
+    padding: 12px 8px 12px 50px;
+    font-size: 17px;
+    user-select: none;
+    position: relative;
+    cursor: pointer;
+}
+
+ul li::before {
+    content: '';
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background-image: url(images/unchecked.png);
+    background-size: cover;
+    background-position: center;
+    top: 50%;
+    left: 10px;
+    transform: translateY(-50%);
+}
+
+
+ul li.checked {
+    text-decoration: line-through;
+    color: #bbb;
+}
+
+ul li.checked::before {
+    background-image: url(images/checked.png);
+}
+
+ul li span{
+    position: absolute;
+    right: 0;
+    top: 50%;
+    width: 28px;
+    height: 28px;
+    transform: translateY(-50%);
+    font-size: 22px;
+    color: #555;
+    line-height: 28px;
+    text-align: center;
+    border-radius: 50%;
+}
+
+ul li span:hover {
+    background: #e74c3c;
+    color: #edeef3;
+    
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 768px) {
+    .todo-app {
+        max-width: 90%;
+        margin: 50px auto;
+        padding: 30px 20px 50px;
+    }
+
+    .row {
+        flex-direction: column;
+        align-items: stretch;
+        padding-left: 0;
+    }
+
+    input {
+        width: 100%;
+        padding: 12px;
+        border-radius: 25px;
+        background: #f0f0f0;
+        margin-bottom: 10px;
+    }
+
+    button {
+        width: 100%;
+        padding: 14px;
+        font-size: 15px;
+        border-radius: 30px;
+    }
+
+    ul li {
+        font-size: 16px;
+        padding: 12px 8px 12px 45px;
+    }
+
+    ul li span {
+        right: 8px;
+        width: 24px;
+        height: 24px;
+        line-height: 24px;
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    .todo-app h2 {
+        font-size: 20px;
+    }
+
+    .todo-app h2 img {
+        width: 24px;
+        margin-left: 8px;
+    }
+
+    button {
+        padding: 12px;
+        font-size: 14px;
+    }
+
+    ul li {
+        font-size: 15px;
+    }
+}
